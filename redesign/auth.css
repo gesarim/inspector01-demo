@@ -1,0 +1,295 @@
+/* Inspector 01 · shared mobile surface & identity */
+:root {
+  --i-bg:#f2f2f2;
+  --i-card:#fff;
+  --i-text:#171717;
+  --i-line:#e6e7ea;
+  --i-soft:#63656a;
+  --i-radius:18px;
+  --i-gap:clamp(16px,5.1vw,20px);
+  --i-width:430px;
+  --i-shadow:0 2px 12px #1b1b1e08,0 .5px 1.5px #1b1b1e05;
+  --i-logo:url('../assets/app-logo-v2.png');
+  --i-ui:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;
+}
+html,body { min-height:100%;margin:0 }
+body.inspektor-theme {
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  -webkit-tap-highlight-color:transparent;
+  font-family:var(--i-ui);font-size:16px;line-height:1.45;
+  background:var(--i-bg);color:var(--i-text);--page:var(--i-bg);--accent:var(--i-text);
+}
+body.inspektor-theme :is(input,textarea,button,select){font-family:inherit}
+#app .app-shell {display:block;min-height:100dvh;padding:0}
+#app .phone-frame, #app .inspector-shell {
+  width:100%;max-width:var(--i-width);min-height:100dvh;margin:0 auto;
+  border-radius:0;background:var(--i-bg);box-shadow:none;
+}
+@media(min-width:500px){
+  body.inspektor-theme {background:#e5e6e9}
+  #app .phone-frame,#app .inspector-shell {box-shadow:0 0 0 1px #19191907,0 10px 60px #17191f0c}
+}
+.i-loader {
+  position:fixed;inset:0;max-width:var(--i-width);z-index:2147483640;margin:auto;background:var(--i-bg);
+  display:flex;align-items:center;justify-content:center;flex-flow:column;gap:21px;
+  transition:opacity .2s ease-out;pointer-events:none;
+}
+.i-loader.i-ready {opacity:0}
+.i-loader strong {font-size:1.7rem;line-height:1.05;font-weight:600;letter-spacing:-.05em}
+.i-loader-track {width:105px;height:3px;background:#d7d7d9;overflow:hidden;border-radius:20px}
+.i-loader-track:after{content:"";height:100%;display:block;background:#222;border-radius:20px;animation:i-load .92s cubic-bezier(.47,0,.2,1) infinite}
+@keyframes i-load {0%{transform:translateX(-104%)}100%{transform:translateX(104%)}}
+.i-splash-logo {
+  width:80px;height:80px;border-radius:50%;background:var(--i-logo) center/cover no-repeat;
+  box-shadow:0 12px 30px #4f392521,0 0 0 7px #ffffff80;
+}
+#app #authHeader {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:calc(clamp(26px,6dvh,48px) + env(safe-area-inset-top,0px)) var(--i-gap) 35px;
+  width:100%;margin:0;gap:12px;flex-wrap:wrap;
+}
+#app #authHeader.is-hidden, #app #registrationForm.is-hidden,
+#app #registrationForm .is-hidden, #app #registrationForm [hidden],
+#app #authHeader .subtitle,#app #authHeader [data-qr-auth-note]:empty,
+#app #authHeader:not([data-stage="0"]) .i-intro>:not(.auth-logo),
+#app #authHeader[data-stage="0"] #page-title,
+#app #registrationForm [data-step="0"] .step-heading {display:none!important}
+#app #authHeader #page-title {font-size:1rem;font-weight:500;line-height:1.3;letter-spacing:-.02em;color:var(--i-soft)}
+#app #authHeader [data-qr-auth-note] {flex:1 0 100%;font-size:.875rem}
+#app #authHeader .auth-logo {
+  background:var(--i-logo) center/cover no-repeat;flex:none;
+  width:44px;height:44px;border-radius:50%;padding:0;margin:0;
+  box-shadow:0 3px 9px #2020200b;
+}
+#app #authHeader[data-stage="0"] {
+  flex:1 0 auto;align-content:center;justify-content:center;text-align:center;
+  padding:calc(clamp(38px,8.5dvh,80px) + env(safe-area-inset-top,0px)) var(--i-gap) clamp(36px,6.6dvh,66px)
+}
+#authHeader .i-intro{display:flex;flex-flow:column;align-items:center;outline:none}
+#app #authHeader[data-stage="0"] .auth-logo {
+  position:relative;width:clamp(115px,20dvh,186px);height:auto;aspect-ratio:1;border:0;
+  margin:0 auto clamp(32px,5dvh,47px);border-radius:50%;isolation:isolate;
+  box-shadow:0 0 0 9px #ffffff9b,0 0 0 10px #ffffff96,0 17px 45px #4d341413;
+}
+#authHeader[data-stage="0"] .auth-logo:after {
+  content:"";position:absolute;inset:-22px;border-radius:50%;border:1px solid #fff9;pointer-events:none;
+}
+#app #authHeader .i-intro-title {
+  color:var(--i-text);font-size:clamp(2rem,9vw,2.4rem);line-height:1.08;letter-spacing:-.055em;font-weight:600;
+}
+#app #authHeader .i-intro-copy {
+  max-width:295px;text-wrap:balance;font-size:1rem;line-height:1.42;letter-spacing:-.015em;
+  margin:13px auto 0;color:var(--i-soft);font-weight:400;
+}
+#app #authStepper:not(.is-hidden) {
+  display:flex;width:calc(100% - var(--i-gap)*2);gap:5px;margin:0 auto 24px;
+}
+#authStepper .step-dot {background:#dadbdd;border-radius:5px;flex:1;height:3px}
+#authStepper .step-dot.is-active {background:var(--i-text)}
+#app #registrationForm{
+  display:block;flex:1 0 auto;margin:0 auto;
+  padding:0 var(--i-gap) calc(28px + env(safe-area-inset-bottom,0px));width:100%;
+}
+#app #registrationForm:has([data-step="0"].is-active){flex:0 0 auto}
+#app #registrationForm .form-step:not(.is-active){display:none}
+#app #registrationForm .form-step.is-active {
+  isolation:isolate;display:flex;flex-flow:column;gap:12px;width:100%;min-width:0;
+  animation:i-intro .25s cubic-bezier(.4,0,.16,1);
+}
+@keyframes i-intro {from {opacity:0;transform:translate3d(0,7px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+#app #registrationForm .step-heading{display:flex;align-items:stretch;flex-flow:column;gap:8px;margin:0 0 14px}
+#app #registrationForm .step-heading h2 {
+  outline:none;font-size:clamp(1.6rem,7.4vw,1.9rem);line-height:1.1;letter-spacing:-.045em;
+  font-weight:550;color:var(--i-text);text-wrap:balance;
+}
+#app #registrationForm .step-count {text-align:left;font-size:.875rem;line-height:1.3;color:var(--i-soft)}
+#app #registrationForm .helper{margin:0;color:var(--i-soft);font-size:1rem;line-height:1.42}
+#app #registrationForm .auth-choice-actions{display:grid;gap:10px;margin:0}
+#app #registrationForm .button-row,#app .employee-login-dialog .button-row {
+  display:flex;flex-flow:column;gap:10px;background:transparent;
+  margin:8px 0 0;padding:0;position:static;width:100%;max-width:none;
+}
+#app #registrationForm .button-row .primary-button,#app .employee-login-dialog .button-row .primary-button{order:-1}
+#app :is(#registrationForm,.employee-login-dialog) :is(.primary-button,.secondary-button,.text-button,.i-inspector-entry,.auth-inspector-link,.i-direct-reset),
+#app .inspector-form[data-i-auth] .qr-primary,
+#app .inspector-section:has(.inspector-form[data-i-auth]) .qr-secondary {
+  overflow-wrap:anywhere;white-space:normal;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;position:static;inset:auto;min-width:0;min-height:53px;margin:0;
+  padding:12px 15px;line-height:1.3;font-size:1rem;letter-spacing:-.02em;font-weight:550;
+  background:var(--i-card);color:var(--i-text);border-radius:50px;border:0;box-shadow:var(--i-shadow);
+  text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation;
+  transition:transform 150ms ease,background 150ms ease;
+}
+#app :is(#registrationForm,.employee-login-dialog) :is(.primary-button,.i-direct-reset),
+#app .inspector-form[data-i-auth] .qr-primary {background:var(--i-text);color:white;box-shadow:none}
+#app #registrationForm .form-step[data-step="1"]>.primary-button{margin-top:11px}
+#app :is(#registrationForm,.employee-login-dialog) :is(.text-button,.auth-inspector-link){
+  box-shadow:none;background:transparent;min-height:44px;font-size:.9375rem;
+  padding:10px 0;color:var(--i-text);
+}
+#app #registrationForm #forgotPassword{width:max-content;margin:-4px 0 0 auto;font-size:.875rem}
+#app :is(#registrationForm,.employee-login-dialog,.inspector-form[data-i-auth]) button:disabled{opacity:.59;cursor:default}
+#app #registrationForm .i-choice-small,#app #registrationForm .i-preview-note{
+  margin:clamp(12px,2.6dvh,28px) 0 0;letter-spacing:-.01em;color:var(--i-soft);font-size:.875rem;text-align:center;
+}
+#app #registrationForm .i-preview-note {font-size:.8125rem;line-height:1.45;padding:0 6px;text-wrap:balance}
+.i-role-access {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+#app #registrationForm .i-role-access :is(button,a) {padding:10px;min-height:52px;font-weight:500;font-size:.9375rem;gap:7px;}
+.i-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:1}
+.i-ico svg{display:block;width:21px;height:21px}
+#app #registrationForm .role-grid{display:grid;gap:10px;grid-template-columns:1fr}
+#app #registrationForm .role-card {
+  position:relative;cursor:pointer;display:grid;align-items:center;
+  grid-template-columns:36px minmax(0,1fr) 24px;gap:3px 12px;
+  min-height:89px;background:#fff;border:1.5px solid transparent;
+  box-shadow:var(--i-shadow);border-radius:var(--i-radius);padding:16px;color:var(--i-text);
+}
+#app #registrationForm .role-card:has(input:checked){border-color:var(--i-text);box-shadow:inset 0 0 0 .4px var(--i-text)}
+#app #registrationForm .role-card>.i-ico:first-child{
+  grid-column:1;grid-row:1/3;align-self:center;width:36px;height:36px;background:var(--i-bg);border-radius:50%;
+}
+#app #registrationForm .role-card>.i-ico:last-child{
+  grid-column:3;grid-row:1/3;width:22px;height:22px;align-self:center;
+  margin-left:auto;border-radius:50%;outline:1px solid #b0b1b4;outline-offset:-1px;color:transparent;
+}
+#app #registrationForm .role-card:has(input:checked)>.i-ico:last-child {outline:none;background:var(--i-text);color:white}
+#registrationForm .role-card>.i-ico:last-child svg {width:16px;height:16px;stroke-width:2.5}
+#app #registrationForm .role-card input {
+  opacity:0!important;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;
+}
+#app #registrationForm .role-card:has(input:focus-visible) {outline:3px solid #3475cd;outline-offset:3px}
+#app #registrationForm .role-title {grid-column:2;grid-row:1;line-height:1.25;font-size:1.0625rem;font-weight:550;letter-spacing:-.025em}
+#app #registrationForm .role-text {grid-column:2;grid-row:2;font-size:.875rem;line-height:1.35;color:var(--i-soft);font-weight:400}
+#app :is(#registrationForm,.employee-login-dialog) .field,
+#app :is(#registrationForm,.employee-login-dialog) .field>label,
+#app .employee-login-dialog form>label,#app .inspector-form[data-i-auth] label {
+  display:grid;gap:8px;margin:0;min-width:0;color:var(--i-text);
+  font-size:.9375rem;font-weight:500;line-height:1.35;
+}
+#app :is(#registrationForm,.employee-login-dialog) .field>label {margin-left:3px}
+#app :is(#registrationForm,.employee-login-dialog,.inspector-form[data-i-auth]) :is(input:not([type=radio]),textarea) {
+  display:block;width:100%;min-width:0;min-height:54px;padding:13px 15px;
+  font-size:1rem;line-height:1.4;color:var(--i-text);
+  letter-spacing:-.01em;font-weight:400;border-radius:15px;
+  background:#fff;border:1px solid #e6e6e8;
+  margin:0;box-shadow:var(--i-shadow);
+}
+#app :is(#registrationForm,.employee-login-dialog,.inspector-form[data-i-auth]) :is(input,textarea):focus{
+  border-color:#4b4c4d;outline:2px solid #1717171a;outline-offset:1px;
+}
+#app :is(#registrationForm,.employee-login-dialog,.inspector-form[data-i-auth]) .i-secret{position:relative;display:block;width:100%;min-width:0}
+#app :is(#registrationForm,.employee-login-dialog,.inspector-form[data-i-auth]) .i-secret input:not([type=radio]){padding-right:52px}
+#app :is(#registrationForm,.employee-login-dialog,.inspector-form[data-i-auth]) .i-secret .i-reveal {
+  appearance:none;position:absolute;right:5px;top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;cursor:pointer;background:transparent;
+  width:44px;height:44px;min-height:44px;min-width:44px;box-shadow:none;border:0;
+  border-radius:50%;padding:0;color:#606269;
+}
+#app #registrationForm .code-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1.7vw,8px)}
+#app #registrationForm input.code-input:not([type=radio]){
+  border-radius:13px;aspect-ratio:auto;font-size:1.3rem;min-height:58px;padding:8px 0;text-align:center;
+}
+#app #registrationForm .has-error input.code-input{border-color:#b52723;outline:none}
+#app :is(#registrationForm,.employee-login-dialog) .field-error:not(.is-visible):not([role=alert]){display:none}
+#app #codeError:not(.is-visible){display:none}
+#app #codeError.is-visible,#app .employee-login-dialog .field-error:not(.is-hidden){display:block;font-size:.875rem;color:#ae251f}
+#app .i-fill-demo,#app .i-reg-note {
+  text-align:center;color:var(--i-soft);font-weight:400;font-size:.875rem;line-height:1.4;
+  margin:0 0 4px;
+}
+#app .i-reg-note{text-align:left}
+#app .employee-login-dialog {
+  box-sizing:border-box;position:fixed;inset:0;margin:auto;
+  width:min(calc(100vw - 28px),calc(var(--i-width) - 24px));min-width:0;
+  padding:24px 20px;max-height:calc(100dvh - 26px);border:0;
+  overscroll-behavior:contain;border-radius:24px;background:var(--i-bg);color:var(--i-text);box-shadow:0 14px 80px #1112;
+}
+#app .employee-login-dialog:not([open]) {display:none}
+#app .employee-login-dialog[open] {animation:i-intro .2s ease-out}
+#app .employee-login-dialog::backdrop {background:#14141969;backdrop-filter:blur(6px)}
+#app .employee-login-dialog form,#app .employee-login-dialog #registrationProfile{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#app .employee-login-dialog h2,#app .inspector-section:has(.inspector-form[data-i-auth]) h1{
+  font-size:1.57rem;color:var(--i-text);line-height:1.17;letter-spacing:-.04em;
+  text-wrap:balance;font-weight:550;margin:0 0 6px;
+}
+#app .employee-login-dialog [hidden],#app .employee-login-dialog .is-hidden{display:none!important}
+#app .employee-login-dialog [data-auth-feedback],#app .employee-login-dialog .helper{
+  margin:0;font-size:.875rem;color:var(--i-soft);line-height:1.35;
+}
+#app .employee-login-dialog [data-auth-feedback]:empty{display:none}
+#app .inspector-shell:has(.inspector-form[data-i-auth]){
+  padding:calc(32px + env(safe-area-inset-top,0px)) var(--i-gap) 32px;
+  display:flex;flex-direction:column;gap:36px;
+}
+#app .inspector-shell:has(.inspector-form[data-i-auth]) .inspector-top {
+  display:flex;justify-content:space-between;align-items:center;background:none;padding:0;
+}
+#app .inspector-shell:has(.inspector-form[data-i-auth]) .inspector-top img{border-radius:50%;height:44px;width:44px}
+#app .inspector-shell:has(.inspector-form[data-i-auth]) .inspector-top strong{font-size:.9375rem;font-weight:500;color:var(--i-soft)}
+#app .inspector-section:has(.inspector-form[data-i-auth]){background:none;box-shadow:none;border:none;padding:0;display:grid;gap:14px}
+#app .inspector-form[data-i-auth]{display:grid;gap:14px}
+#app .inspector-section:has(.inspector-form[data-i-auth]) .qr-secondary svg{display:none}
+@media(max-width:350px){
+  #app #registrationForm .role-card{padding:14px 12px;gap:4px 9px}
+  #app #registrationForm .i-role-access :is(button,a){font-size:.875rem;gap:4px;padding-inline:5px}
+  .i-ico svg{width:19px;height:19px}
+}
+@media(max-height:620px){
+  #app #authHeader[data-stage="0"] {padding-top:36px;padding-bottom:24px}
+  #app #authHeader[data-stage="0"] .auth-logo{width:96px;margin-bottom:25px}
+  #app #authHeader[data-stage="0"] .auth-logo:after{inset:-16px}
+  #app #registrationForm .i-choice-small,#app #registrationForm .i-preview-note{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .i-loader,.i-loader-track:after,#app #registrationForm .form-step.is-active,#app .employee-login-dialog[open] {
+    animation:none!important;transition:none!important;
+  }
+}
+/* The native toast specifies top; the app dock reserves bottom. Never set both. */
+#app .phone-frame #snackbar {top:auto;bottom:calc(16px + var(--d-nav,90px));min-height:44px;height:auto;max-height:30dvh}
+#app .phone-frame:has(#registrationForm:not(.is-hidden)) #snackbar {top:calc(12px + env(safe-area-inset-top,0px));bottom:auto}
+/* Dedicated inspector route: match the same visual language as the common shell. */
+#app[data-inspector] .inspector-shell:not(:has(.inspector-form[data-i-auth])) {
+  padding:calc(30px + env(safe-area-inset-top,0px)) var(--i-gap) calc(105px + env(safe-area-inset-bottom,0px));
+}
+#app[data-inspector] .inspector-top strong {
+  font-size:1rem;font-weight:550;letter-spacing:-.02em;line-height:1.25;
+}
+#app[data-inspector] .inspector-top img {width:42px;height:42px;border-radius:50%;box-shadow:var(--i-shadow)}
+#app[data-inspector] .inspector-top .qr-icon-button {background:white;color:var(--i-text);border-radius:50%;box-shadow:var(--i-shadow)}
+#app[data-inspector] .inspector-shell>.inspector-muted {
+  display:block;margin:10px auto 24px;font-size:.875rem;line-height:1.35;color:var(--i-soft);
+}
+#app[data-inspector] .inspector-section {
+  padding:18px;margin:12px auto;display:grid;gap:8px;
+  max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr);
+}
+#app[data-inspector] .inspector-section:has(.inspector-form[data-i-auth]) {padding:0;margin:0;width:100%;gap:16px;background:none;border:0;box-shadow:none}
+#app[data-inspector] .inspector-section h1 {margin:0;font-size:1.65rem;line-height:1.13;font-weight:550;letter-spacing:-.04em}
+#app[data-inspector] .inspector-section h2 {margin:0;font-size:1.23rem;letter-spacing:-.028em;line-height:1.25;font-weight:550}
+#app[data-inspector] .inspector-section p {margin:0;line-height:1.4}
+#app[data-inspector] .inspector-list{margin:4px 0 0;gap:0;grid-template-columns:minmax(0,1fr)}
+#app[data-inspector] .inspector-list>li {padding:10px 0;gap:3px;display:grid;border:none;border-top:1px solid var(--i-line);border-radius:0}
+#app[data-inspector] .inspector-list>li:last-child{padding-bottom:0}
+#app[data-inspector] .inspector-list>li:has(.inspector-list-button){padding-bottom:0}
+#app[data-inspector] .inspector-list strong{line-height:1.3;font-size:1rem;font-weight:550;letter-spacing:-.015em}
+#app[data-inspector] .inspector-list small{font-size:.875rem;line-height:1.4;color:var(--i-soft)}
+#app[data-inspector] .inspector-list .inspector-list-button {
+  padding:5px 0;background:none;box-shadow:none;border:0;border-radius:10px;
+}
+#app[data-inspector] .inspector-list .inspector-list-button:hover{background:#f8f8f9}
+#app[data-inspector] .inspector-shell :is(.qr-secondary,.qr-primary) {
+  font-size:.9375rem;font-weight:550;line-height:1.3;border-radius:32px;
+  min-height:50px;border:0;box-shadow:none;
+}
+#app[data-inspector] .inspector-shell .qr-primary{background:var(--i-text);color:#fff}
+#app[data-inspector] .inspector-shell .qr-secondary {background:var(--i-bg);color:var(--i-text);margin-top:5px}
+#app[data-inspector] .inspector-shell .inspector-dock {
+  width:min(calc(100% - var(--i-gap)*2),calc(var(--i-width) - var(--i-gap)*2));padding:4px;box-shadow:0 6px 25px #1a1b1c15;
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+}
+#app[data-inspector] .inspector-shell :is(button,input,textarea):focus-visible{outline:3px solid #3475cd;outline-offset:3px}
+#app[data-inspector] .inspector-shell .inspector-form[data-i-auth] .i-fill-demo {margin:0 0 8px}
+#app[data-inspector] .inspector-shell .inspector-form:not([data-i-auth]) :is(input,textarea){border:1px solid var(--i-line);border-radius:14px;padding:12px}
+#app[data-inspector] .inspector-shell .inspector-form:not([data-i-auth]) textarea {min-height:108px}

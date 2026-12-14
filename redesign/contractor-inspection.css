@@ -1,0 +1,224 @@
+/* Contractor checks use the same inset and type scale as the approved object view. */
+#app .phone-frame :is(#contractorEmployeeSelectScreen,#contractorInspectionScreen,#checkDetailScreen.ci-report) {
+  --ci-pad:clamp(14px,4.35vw,18px);
+  --ci-line:#e5e5e5;
+  --ci-dark:#191919;
+  --ci-copy:#575757;
+}
+#app .phone-frame :is(#contractorEmployeeSelectScreen,#contractorInspectionScreen,#checkDetailScreen.ci-report) .flow-step-label {
+  line-height:1.18; white-space:normal; overflow-wrap:normal; text-align:center;
+}
+#app .phone-frame #contractorEmployeeSelectScreen .inspection-select-content {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:22px; background:none; padding:0; margin:0;
+}
+#app .phone-frame :is(#contractorEmployeeSelectScreen,#contractorInspectionScreen) :is(.ci-setup,.ci-overview,.inspection-card,.inspection-summary-comment) {
+  box-sizing:border-box; width:100%; min-width:0; height:auto; padding:var(--ci-pad); margin:0;
+  background:#fff; border:1px solid var(--ci-line); border-radius:20px; box-shadow:0 2px 8px #1f2c3b06;
+}
+#app .phone-frame :is(#contractorEmployeeSelectScreen,#contractorInspectionScreen) :is(.ci-heading h2,.ci-setup h2,.ci-identify h2,.ci-section h3,.inspection-work-types legend) {
+  display:block; margin:0; padding:0; line-height:1.2; text-transform:none; letter-spacing:-.03em;
+  font-size:1.17rem; font-weight:690; color:var(--ci-dark); text-align:left; overflow-wrap:anywhere;
+}
+#app .phone-frame :is(#contractorEmployeeSelectScreen,#contractorInspectionScreen) .ci-heading h2 {
+  font-size:clamp(1.34rem,5.75vw,1.56rem);
+}
+#app .phone-frame :is(#contractorEmployeeSelectScreen,#contractorInspectionScreen) :is(.ci-heading p,.ci-status p,.inspection-work-types p,[data-ci-finish-note]) {
+  margin:5px 0 0; color:var(--ci-copy); font-size:.9rem; line-height:1.42; font-weight:460; text-align:left; overflow-wrap:anywhere;
+}
+#app .phone-frame :is(#contractorEmployeeSelectScreen,#contractorInspectionScreen) :is(.ci-setup,.ci-overview,.ci-specs) {
+  display:grid; gap:18px; grid-template-columns:minmax(0,1fr); min-width:0;
+}
+#app .phone-frame #contractorEmployeeSelectScreen .ci-setup label {
+  display:grid; grid-template-columns:minmax(0,1fr); margin:0; gap:7px;
+}
+#app .phone-frame #contractorEmployeeSelectScreen .ci-setup label > span {
+  min-height:0; font-size:.93rem; color:#303030; font-weight:610;
+}
+#app .phone-frame #contractorEmployeeSelectScreen .ci-setup select,
+#app .phone-frame #contractorInspectionScreen .inspection-summary-comment textarea {
+  width:100%; min-width:0; min-height:50px; border:1px solid #8b8b8b; background-color:#f5f5f5;
+  border-radius:12px; color:#1c1c1c; font-size:1rem; text-overflow:ellipsis; padding:10px 12px; margin:0;
+}
+#app .phone-frame #contractorEmployeeSelectScreen .ci-setup select {padding-inline-end:37px}
+#app .phone-frame #contractorEmployeeSelectScreen > .extinguisher-save-button {position:static; margin:0; min-height:52px}
+#app .phone-frame #contractorInspectionScreen .ci-status p {display:flex; justify-content:space-between; margin:0 0 9px}
+#app .phone-frame #contractorInspectionScreen .ci-status strong {font-variant-numeric:tabular-nums; color:var(--ci-dark); font-weight:660}
+#app .phone-frame #contractorInspectionScreen .ci-status progress {
+  appearance:none; -webkit-appearance:none; display:block; width:100%; height:7px; overflow:hidden;
+  border:0; border-radius:8px; background:#ebebeb; color:#168457;
+}
+#app .phone-frame #contractorInspectionScreen .ci-status progress::-webkit-progress-bar {background:#ebebeb}
+#app .phone-frame #contractorInspectionScreen .ci-status progress::-webkit-progress-value {background:#168457;border-radius:8px}
+#app .phone-frame #contractorInspectionScreen .ci-status progress::-moz-progress-bar {background:#168457;border-radius:8px}
+
+/* Independent, full-width actions: QR, search or tap a row. */
+#app .phone-frame #contractorInspectionScreen :is(.ci-identify,[data-qr-inspection-tools],.qr-single-tool,.qr-number-search,.inspection-list) {
+  box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1fr); gap:12px;
+  min-width:0; width:100%; height:auto; max-height:none; margin:0; padding:0; overflow:visible; background:transparent;
+}
+#app .phone-frame #contractorInspectionScreen .ci-identify {gap:16px; margin-top:4px}
+#app .phone-frame #contractorInspectionScreen .qr-single-tool .qr-tool-button {
+  display:flex; align-items:center; justify-content:center; width:100%; min-height:50px; height:auto;
+  padding:12px 16px; gap:11px; margin:0; color:white; background:var(--ci-dark); border:0;
+  font-weight:620; font-size:.98rem; line-height:1.3; border-radius:16px; white-space:normal;
+}
+#app .phone-frame #contractorInspectionScreen .qr-single-tool .qr-tool-button svg {
+  color:inherit; width:22px; height:22px; flex:0 0 22px;
+}
+#app .phone-frame #contractorInspectionScreen .qr-number-search > label {
+  position:absolute; width:1px; height:1px; min-height:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+#app .phone-frame #contractorInspectionScreen .qr-search-field {width:100%; min-width:0; margin:0; background:#fff; border-radius:15px}
+#app .phone-frame #contractorInspectionScreen .qr-search-field input {
+  width:100%; min-width:0; min-height:50px; margin:0; padding:11px 40px;
+  border:1px solid #dadada; border-radius:15px; font-size:1rem; color:var(--ci-dark); background:transparent;
+}
+#app .phone-frame #contractorInspectionScreen .qr-search-field input::placeholder {font-size:.92rem; color:#5b5b5b; opacity:1}
+#app .phone-frame #contractorInspectionScreen .qr-search-dropdown {z-index:15; background:#fff; border:1px solid #dadada}
+#app .phone-frame #contractorInspectionScreen .inspection-card {
+  display:block; padding:0; scroll-margin-top:14px; overflow:hidden;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card-toggle {
+  box-sizing:border-box; display:flex; width:100%; min-height:70px; height:auto; gap:12px; justify-content:space-between;
+  align-items:center; margin:0; padding:var(--ci-pad); text-align:left; color:var(--ci-dark); background:#fff;
+  font-size:1rem; line-height:1.35; font-weight:650; border:0; border-radius:18px; letter-spacing:-.016em; white-space:normal;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card-toggle:focus-visible {outline-offset:-3px}
+#app .phone-frame #contractorInspectionScreen .ci-item {display:grid; gap:5px; min-width:0; overflow-wrap:anywhere}
+#app .phone-frame #contractorInspectionScreen [data-ci-location] {color:var(--ci-copy); font-size:.88rem; line-height:1.38; letter-spacing:0; font-weight:470}
+#app .phone-frame #contractorInspectionScreen [data-ci-location]:empty {display:none}
+#app .phone-frame #contractorInspectionScreen .inspection-card-meta {display:flex; align-items:center; gap:5px; flex:0 0 auto; margin:0}
+#app .phone-frame #contractorInspectionScreen .inspection-card-check:not([hidden]) {
+  display:grid; place-items:center; width:23px; height:23px; background:#e0f6e8; color:#126b46; border:0; border-radius:50%;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card-check svg {width:16px;height:16px;stroke-width:3}
+#app .phone-frame #contractorInspectionScreen :is(.ci-chevron,.ci-passport summary svg) {width:21px;height:21px;flex-shrink:0;color:#474747}
+#app .phone-frame #contractorInspectionScreen :is(.is-open .ci-chevron,.ci-passport[open] summary svg) {transform:rotate(180deg)}
+
+/* Neutral controls, including narrow-screen native selects and the generated photo collection. */
+#app .phone-frame #contractorInspectionScreen .inspection-card .extinguisher-form .inspection-field :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea):not([hidden]) {
+  background-color:#f5f5f5; color:#1c1c1c; border-color:#8b8b8b;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card .extinguisher-form .inspection-field :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea):not([hidden])[aria-invalid="true"] {
+  border-color:#b93629; background-color:#fff1ef;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card .extinguisher-form .inspection-field :is(input,textarea)::placeholder {color:#626262}
+#app .phone-frame :is(#contractorInspectionScreen,#contractorEmployeeSelectScreen).is-active .inspection-field :is(input,select,textarea):focus-visible {
+  outline:2px solid #222; outline-offset:2px;
+}
+#app .phone-frame :is(#contractorInspectionScreen,#contractorEmployeeSelectScreen).is-active .inspection-field select:not([hidden]) {
+  appearance:none; -webkit-appearance:none; padding-inline-end:34px;
+  background-image:linear-gradient(45deg,transparent 47%,#474747 48%,#474747 63%,transparent 64%),linear-gradient(-45deg,transparent 47%,#474747 48%,#474747 63%,transparent 64%);
+  background-repeat:no-repeat; background-size:8px 8px; background-position:right 19px center,right 14px center;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card .photo-upload {
+  --form-photo-gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:0;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card .photo-upload :is(.upload-button,.photo-upload-actions > button) {
+  background:#f1f1f1; border-color:#aaa; color:#202020; font-size:.9rem; font-weight:615; line-height:1.28; min-height:50px;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card .photo-upload :is(.upload-button:first-of-type,.photo-upload-actions > button:first-of-type) {
+  background:#262626; border-color:#262626; color:white;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card .photo-upload .upload-hint {color:#595959}
+#app .phone-frame #contractorInspectionScreen .inspection-card .inspection-card-toggle [data-inspection-card-title] {
+  display:block; width:100%; font-size:1rem; line-height:1.34; font-weight:640; white-space:normal;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-work-option:has(input:checked) {box-shadow:none}
+#app .phone-frame #contractorInspectionScreen .inspection-card .inspection-work-types:focus {outline:none}
+#app .phone-frame #contractorInspectionScreen .inspection-card .inspection-work-types:focus-visible legend {text-decoration:underline; text-underline-offset:4px}
+/* Required identification, optional passport, photo, work, outcome, save. */
+#app .phone-frame #contractorInspectionScreen .inspection-card .inspection-form:not([hidden]) {
+  display:grid; grid-template-columns:minmax(0,1fr); min-width:0; width:100%; gap:16px; margin:0; padding:0 var(--ci-pad) var(--ci-pad);
+  background:#fff; border:0; box-shadow:none;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card :is(.inspection-field,.photo-upload,.inspection-card-actions) {min-width:0; margin:0}
+#app .phone-frame #contractorInspectionScreen .inspection-card .inspection-field:not([hidden]) {display:grid; grid-template-columns:minmax(0,1fr); gap:7px}
+#app .phone-frame #contractorInspectionScreen .inspection-card .inspection-field > span:first-child {display:flex; align-items:center; gap:5px; overflow-wrap:anywhere}
+#app .phone-frame #contractorInspectionScreen .inspection-card .inspection-field:is(:has([data-inspection-mass]:disabled),:has([data-inspection-post-recharge-result]:disabled)),
+#app .phone-frame #contractorInspectionScreen [hidden] {display:none}
+#app .phone-frame #contractorInspectionScreen .ci-section {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; min-height:50px;
+  padding:10px 0 0; margin:0 0 -7px; border-top:1px solid var(--ci-line); background:none; border-radius:0;
+}
+#app .phone-frame #contractorInspectionScreen [data-ci-jump] {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; min-height:44px;
+  border:0; border-radius:14px; padding:8px 11px; background:#f0f0f0; color:#222; font-size:.89rem; font-weight:610;
+}
+#app .phone-frame #contractorInspectionScreen [data-ci-jump] svg {width:17px;height:17px}
+#app .phone-frame #contractorInspectionScreen .ci-passport {margin:3px 0; border-block:1px solid var(--ci-line)}
+#app .phone-frame #contractorInspectionScreen .ci-passport summary {
+  display:flex; justify-content:space-between; align-items:center; min-height:54px; gap:10px; padding:8px 0;
+  font-size:.96rem; font-weight:625; color:var(--ci-dark); cursor:pointer; list-style:none;
+}
+#app .phone-frame #contractorInspectionScreen .ci-passport summary::-webkit-details-marker {display:none}
+#app .phone-frame #contractorInspectionScreen .ci-specs {padding:2px 0 20px}
+#app .phone-frame #contractorInspectionScreen .ci-photo-title {font-weight:655; font-size:.95rem; line-height:1.35; margin:0 0 -5px; color:var(--ci-dark)}
+#app .phone-frame #contractorInspectionScreen .inspection-card .inspection-work-types {
+  display:block; width:100%; min-width:0; min-inline-size:0; max-width:100%; border:0; padding:0; margin:18px 0 0;
+  background:none; border-radius:0; scroll-margin-top:24px; box-shadow:none;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card .inspection-work-types p {margin:6px 0 15px}
+#app .phone-frame #contractorInspectionScreen .inspection-work-grid {
+  display:grid; grid-template-columns:minmax(0,1fr); width:100%; gap:9px; margin:0; padding:0;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-work-grid .inspection-work-option {
+  box-sizing:border-box; width:100%; display:grid; grid-template-columns:22px minmax(0,1fr); align-items:center; gap:13px;
+  min-height:54px; height:auto; margin:0; padding:12px; cursor:pointer; border:1px solid #dcdcdc; border-radius:13px;
+  background:#f7f7f7; color:#262626; font-size:.96rem; font-weight:490; line-height:1.36; letter-spacing:-.008em;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-work-option:has(input:checked) {background:#eaf6ed; border-color:#70a582; color:#155132}
+#app .phone-frame #contractorInspectionScreen .inspection-work-option span {font:inherit; color:inherit; white-space:normal; overflow-wrap:anywhere}
+#app .phone-frame #contractorInspectionScreen .inspection-work-option input[type=checkbox] {
+  appearance:auto; width:22px; height:22px; min-height:22px; padding:0; margin:0; cursor:pointer; accent-color:#166c48;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card .ci-outcome {
+  border-top:1px solid var(--ci-line); margin-top:6px; padding-top:21px;
+}
+#app .phone-frame #contractorInspectionScreen .ci-outcome > span:first-child {font-size:1.05rem}
+#app .phone-frame #contractorInspectionScreen .inspection-card .inspection-card-actions {
+  display:grid; margin:2px 0 0; padding:0; border:0; gap:14px; background:transparent;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-edit-actions {
+  margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card-actions button {
+  min-height:48px; margin:0; height:auto; padding:12px 8px; line-height:1.3; font-size:.94rem;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-card-actions .decommission-button {
+  color:#ab2e2e; background:white; border:1px solid #eccdcd; border-radius:15px;
+}
+#app .phone-frame #contractorInspectionScreen .inspection-summary-comment {display:grid; gap:10px; grid-template-columns:minmax(0,1fr)}
+#app .phone-frame #contractorInspectionScreen .inspection-summary-comment > span:first-child {font-size:1rem}
+#app .phone-frame #contractorInspectionScreen .contractor-inspection-footer {grid-template-columns:minmax(0,1fr); gap:15px}
+#app .phone-frame #contractorInspectionScreen [data-ci-finish-note] {margin:0; font-size:.88rem; text-align:center; text-wrap:pretty}
+#app .phone-frame #contractorInspectionScreen .contractor-inspection-footer .primary-button {min-height:51px; font-size:1rem; background:var(--ci-dark)}
+#app .phone-frame #contractorInspectionScreen .inspection-add-button {position:static; width:100%; margin:0; min-height:48px; background:white}
+
+#app .phone-frame #checkDetailScreen.ci-report .report-download-actions {order:0; gap:10px}
+#app .phone-frame #checkDetailScreen.ci-report .report-download-actions:not(:has(> button:not(.is-hidden))) {display:none}
+#app .phone-frame #checkDetailScreen.ci-report .check-issues {order:1; display:grid; gap:12px; padding:0; background:none; border:0; list-style:none}
+#app .phone-frame #checkDetailScreen.ci-report .check-detail-row {
+  display:block; padding:var(--ci-pad); margin:0; background:white; border-radius:18px;
+  color:var(--ci-dark); font-size:1rem; line-height:1.4; overflow-wrap:anywhere;
+}
+#app .phone-frame #checkDetailScreen.ci-report .check-detail-row > span {display:grid; gap:8px}
+#app .phone-frame #checkDetailScreen.ci-report .check-detail-row small {font-size:.91rem; line-height:1.45; color:#414141}
+#app .qr-dialog:has(.ci-camera) .ci-camera-hint {margin:14px 0 0; font-size:.93rem; line-height:1.4; color:#4a4a4a}
+#app .qr-dialog:has(.ci-camera) .qr-scan-actions {display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+#app .qr-dialog:has(.ci-camera) .qr-secondary {min-height:47px; font-size:.95rem; margin:0}
+#app .qr-dialog:has(.ci-camera) .qr-secondary:first-child:not(:disabled) {background:#191919; color:white}
+
+/* Old mobile form padding must never run the selected option under its chevron. */
+#app .phone-frame #contractorInspectionScreen .inspection-card .extinguisher-form .inspection-field select[data-inspection-result]:not([hidden]) {
+  padding-inline-end:34px; text-overflow:ellipsis;
+}
+#app .phone-frame #contractorInspectionScreen .qr-search-field input:placeholder-shown {padding-right:10px!important}
+@media (max-width:309px) {
+  #app .phone-frame #contractorInspectionScreen .qr-search-field input::placeholder {font-size:.865rem}
+  #app .phone-frame #contractorInspectionScreen .inspection-card .extinguisher-form .inspection-field select[data-inspection-result]:not([hidden]) {
+    font-size:.875rem; padding-inline:8px 26px; background-position:right 13px center,right 8px center;
+  }
+  #app .phone-frame #contractorInspectionScreen .ci-section [data-ci-jump] {padding-inline:7px; gap:4px; font-size:.82rem}
+  #app .phone-frame #contractorInspectionScreen .ci-section h3 {font-size:1.04rem}
+}

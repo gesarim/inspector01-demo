@@ -1,0 +1,106 @@
+/*
+ * Inspector 01 / directional icons
+ * Load after the role styles. The path and viewBox match Lucide ChevronDown.
+ * Only the glyph changes: browser picker, focus, validation, tap targets,
+ * dismissal, upload and back controls all keep their native behaviour.
+ */
+body.inspektor-theme {
+  --i01-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23525761' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --i01-chevron-size: 18px;
+  --i01-chevron-inset: 12px;
+}
+@media (max-width:309px) {
+  body.inspektor-theme { --i01-chevron-size:16px; --i01-chevron-inset:8px; }
+}
+
+/* Native pickers, including React portals outside the phone frame. Do
+   not place an arrow over a search/autocomplete field's clear button. */
+body.inspektor-theme :is(
+  select:not([multiple]):is(:not([size]),[size="0"],[size="1"]),
+  button[aria-haspopup="listbox"]:not(:has(svg.lucide-chevron-down)),
+  [role="combobox"]:not([aria-autocomplete]):not(:has(svg.lucide-chevron-down)),
+  input[list]:has(+ datalist option)
+) {
+  background-image:var(--i01-chevron) !important;
+  background-size:var(--i01-chevron-size) var(--i01-chevron-size) !important;
+  background-position:right var(--i01-chevron-inset) center !important;
+  background-repeat:no-repeat !important;
+  text-overflow:ellipsis;
+}
+body.inspektor-theme select:not([multiple]):is(:not([size]),[size="0"],[size="1"]) {
+  -webkit-appearance:none !important;
+  appearance:none !important;
+}
+/* Chromium/Safari native suggestion trigger remains tappable. */
+body.inspektor-theme input[list]:has(+ datalist option) {
+  padding-inline-end:calc(var(--i01-chevron-size) + var(--i01-chevron-inset) + 6px) !important;
+}
+body.inspektor-theme input[list]:has(+ datalist option)::-webkit-calendar-picker-indicator {
+  opacity:0;
+  margin-inline-end:calc(-1 * var(--i01-chevron-size) - 6px);
+  width:var(--i01-chevron-size);
+  height:var(--i01-chevron-size);
+  cursor:pointer;
+}
+
+/* A list's chevron is not necessarily its last icon (clock, clear,
+   attachment, etc). Keep transforms for open, active and calendar states. */
+body.inspektor-theme :is(
+  svg.lucide-chevron-down, svg.lucide-chevron-right,
+  svg[data-lucide="chevron-right"], .i-home .i-all svg
+) {
+  flex-shrink:0;
+  flex-basis:auto;
+  width:var(--i01-chevron-size) !important;
+  height:var(--i01-chevron-size) !important;
+  stroke-width:2 !important;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+body.inspektor-theme .ca-place .ca-counts:has(.ca-chevron) {
+  padding-right:calc(var(--i01-chevron-size) + 5px);
+}
+body.inspektor-theme :is(.ic-year .ic-round svg.lucide-chevron-left,.ic-year .ic-round svg.lucide-chevron-right) {
+  width:var(--i01-chevron-size) !important;
+  height:var(--i01-chevron-size) !important;
+  stroke-width:2 !important;
+}
+body.inspektor-theme :is(
+  .extinguisher-card-arrow, .upcoming-check-card > span[aria-hidden="true"]:last-child,
+  .section-title-button > span[aria-hidden="true"]:last-child, .metric-label-row > span[aria-hidden="true"]
+) {
+  font-size:0 !important;
+  line-height:0;
+  flex:none;
+  width:var(--i01-chevron-size);
+  height:var(--i01-chevron-size);
+  background:var(--i01-chevron) center / contain no-repeat;
+  transform:rotate(-90deg);
+}
+body.inspektor-theme .inspector-queue details > summary {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  cursor:pointer;
+  list-style:none;
+}
+body.inspektor-theme .inspector-queue summary::-webkit-details-marker {display:none}
+body.inspektor-theme .inspector-queue details > summary::after {
+  content:"";
+  margin-left:auto;
+  flex:0 0 var(--i01-chevron-size);
+  height:var(--i01-chevron-size);
+  background:var(--i01-chevron) center / contain no-repeat;
+}
+body.inspektor-theme .inspector-queue details[open] > summary::after {transform:rotate(180deg)}
+
+@media (forced-colors:active) {
+  body.inspektor-theme select:not([multiple]):is(:not([size]),[size="0"],[size="1"]) {
+    -webkit-appearance:auto !important;
+    appearance:auto !important;
+    background-image:none !important;
+  }
+  body.inspektor-theme input[list]:has(+ datalist option) {background-image:none !important}
+  body.inspektor-theme input[list]:has(+ datalist option)::-webkit-calendar-picker-indicator {opacity:1}
+}

@@ -1,0 +1,106 @@
+{
+  "../clean-source/node_modules/canvg/lib/index.es.js": {
+    "file": "assets/index.es-BmyUYF8U.js",
+    "name": "index.es",
+    "src": "../clean-source/node_modules/canvg/lib/index.es.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-XKyaHtl9.js",
+      "../clean-source/node_modules/jspdf/dist/jspdf.es.min.js"
+    ]
+  },
+  "../clean-source/node_modules/dompurify/dist/purify.es.mjs": {
+    "file": "assets/purify.es-Dqk5qvad.js",
+    "name": "purify.es",
+    "src": "../clean-source/node_modules/dompurify/dist/purify.es.mjs",
+    "isDynamicEntry": true
+  },
+  "../clean-source/node_modules/html2canvas/dist/html2canvas.js": {
+    "file": "assets/html2canvas-Bw0OShmD.js",
+    "name": "html2canvas",
+    "src": "../clean-source/node_modules/html2canvas/dist/html2canvas.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-XKyaHtl9.js"
+    ]
+  },
+  "../clean-source/node_modules/jspdf/dist/jspdf.es.min.js": {
+    "file": "assets/jspdf.es.min-Dj74HwYw.js",
+    "name": "jspdf.es.min",
+    "src": "../clean-source/node_modules/jspdf/dist/jspdf.es.min.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-XKyaHtl9.js",
+      "_browser-D5K_K_gj.js",
+      "resources/js/main.tsx"
+    ],
+    "dynamicImports": [
+      "../clean-source/node_modules/html2canvas/dist/html2canvas.js",
+      "../clean-source/node_modules/dompurify/dist/purify.es.mjs",
+      "../clean-source/node_modules/canvg/lib/index.es.js"
+    ]
+  },
+  "../clean-source/node_modules/qr-scanner/qr-scanner-worker.min.js": {
+    "file": "assets/qr-scanner-worker.min-CJaXo3yu.js",
+    "name": "qr-scanner-worker.min",
+    "src": "../clean-source/node_modules/qr-scanner/qr-scanner-worker.min.js",
+    "isDynamicEntry": true
+  },
+  "../clean-source/node_modules/qr-scanner/qr-scanner.min.js": {
+    "file": "assets/qr-scanner.min-CDuwmneI.js",
+    "name": "qr-scanner.min",
+    "src": "../clean-source/node_modules/qr-scanner/qr-scanner.min.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/main.tsx"
+    ],
+    "dynamicImports": [
+      "../clean-source/node_modules/qr-scanner/qr-scanner-worker.min.js"
+    ]
+  },
+  "../clean-source/node_modules/qrcode/lib/browser.js": {
+    "file": "assets/browser-DfYHeeW3.js",
+    "name": "browser",
+    "src": "../clean-source/node_modules/qrcode/lib/browser.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-XKyaHtl9.js"
+    ]
+  },
+  "../clean-source/node_modules/write-excel-file/universal/index.js": {
+    "file": "assets/universal-vLgjLrQ4.js",
+    "name": "universal",
+    "src": "../clean-source/node_modules/write-excel-file/universal/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_browser-D5K_K_gj.js"
+    ]
+  },
+  "_browser-D5K_K_gj.js": {
+    "file": "assets/browser-D5K_K_gj.js",
+    "name": "browser"
+  },
+  "_rolldown-runtime-XKyaHtl9.js": {
+    "file": "assets/rolldown-runtime-XKyaHtl9.js",
+    "name": "rolldown-runtime"
+  },
+  "resources/js/main.tsx": {
+    "file": "assets/main-BlOKX9iV.js",
+    "name": "main",
+    "src": "resources/js/main.tsx",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-XKyaHtl9.js"
+    ],
+    "dynamicImports": [
+      "../clean-source/node_modules/write-excel-file/universal/index.js",
+      "../clean-source/node_modules/qrcode/lib/browser.js",
+      "../clean-source/node_modules/jspdf/dist/jspdf.es.min.js",
+      "../clean-source/node_modules/qr-scanner/qr-scanner.min.js",
+      "resources/js/main.tsx"
+    ],
+    "css": [
+      "assets/main-DCssqMRC.css"
+    ]
+  }
+}

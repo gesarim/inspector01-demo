@@ -1,0 +1,68 @@
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --type-display: 28px;
+  --type-title: 22px;
+  --type-section: 18px;
+  --type-body: 16px;
+  --type-label: 14px;
+  --type-caption: 12px;
+  --type-muted: #686872;
+}
+body { font-family: var(--font-ui); font-size: var(--type-body); line-height: 1.5; font-weight: 400; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, input, select, textarea { font-family: inherit; letter-spacing: 0; }
+h1, h2, h3, strong { font-weight: 600; }
+h1 { font-size: var(--type-display); line-height: 1.25; }
+h2 { font-size: var(--type-title); line-height: 1.35; }
+h3 { font-size: var(--type-section); line-height: 1.4; }
+.workspace-heading h1, .page-introduction h1 { font-size: var(--type-display); line-height: 1.25; font-weight: 700; }
+.object-page-identity h1, .summary-section > h2, .account-info-card .profile-name { font-size: var(--type-title); line-height: 1.35; font-weight: 600; }
+.flow-step-label, .dashboard-topbar .flow-step-label { font-size: var(--type-body); line-height: 1.4; font-weight: 600; }
+.section-title-row h2, .checks-section h2, .dashboard-objects-section h2, .small-title-row h3, .account-section h2, .fire-zone-head h3 { font-size: var(--type-section); line-height: 1.4; font-weight: 600; }
+.workspace-eyebrow, .workspace-totals { font-size: var(--type-caption); line-height: 1.5; font-weight: 400; color: var(--type-muted); }
+.object-tile-identity strong { font-size: var(--type-body); line-height: 1.4; font-weight: 600; }
+.object-tile-identity small, .dashboard-object-row.is-problem .object-tile-identity small { font-size: var(--type-caption); line-height: 1.5; font-weight: 400; color: var(--type-muted); }
+.object-tile-footer { font-size: var(--type-caption) !important; line-height: 1.5 !important; color: var(--type-muted) !important; flex-wrap: wrap; row-gap: 8px; }
+.object-tile-status, .contractor-client { font-size: var(--type-caption); line-height: 1.5; font-weight: 500; }
+.object-tile-status { color: #287661; }
+.object-tile-status.has-problem { color: #bf2939; }
+.object-tile-status:has(.lucide-circle-dashed) { color: var(--type-muted); }
+.inspection-tile-content > strong { font-size: var(--type-label); line-height: 1.45; font-weight: 600; }
+.inspection-tile-content > small, .inspection-tile-meta, .inspection-date small { font-size: var(--type-caption); line-height: 1.5; font-weight: 400; color: var(--type-muted); }
+.inspection-date strong { font-size: var(--type-title); line-height: 1.2; }
+.inspection-tile-meta { gap: 6px; }
+.contractor-object-stats p { font-size: var(--type-caption); line-height: 1.4; min-height: 34px; font-weight: 400; color: var(--type-muted); }
+.contractor-object-stats strong { font-size: var(--type-title); line-height: 1.2; font-weight: 600; }
+.metric-label-row p { font-size: var(--type-label); line-height: 1.4; font-weight: 400; color: var(--type-muted); }
+.metric-card > strong { font-size: var(--type-display); line-height: 1.15; font-weight: 600; font-variant-numeric: tabular-nums; }
+.structure-stats span { font-size: var(--type-caption); line-height: 1.4; color: var(--type-muted); }
+.structure-stats strong { font-size: var(--type-title); line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; }
+.structure-stats > div { min-width: 0; }
+.object-page-address { font-size: var(--type-label); line-height: 1.5; color: var(--type-muted); }
+.summary-tabs button { font-size: var(--type-caption); line-height: 1.4; font-weight: 500; }
+.extinguisher-card-number { font-size: var(--type-label); line-height: 1.4; font-weight: 500; color: var(--type-muted); }
+.extinguisher-card-name { font-size: var(--type-body); line-height: 1.4; font-weight: 600; }
+.extinguisher-card-place { font-size: var(--type-caption); line-height: 1.5; font-weight: 400; color: var(--type-muted); }
+.extinguisher-line .extinguisher-status { font-size: var(--type-caption); line-height: 1.5; font-weight: 500; }
+.account-info-card .profile-email { font-size: var(--type-caption); line-height: 1.5; font-weight: 400; color: var(--type-muted); }
+.employee-info strong, .client-card strong { font-size: var(--type-body); line-height: 1.4; font-weight: 600; }
+.employee-info > span, .client-card .employee-info > span { font-size: var(--type-label); line-height: 1.5; font-weight: 400; color: var(--type-muted); }
+.primary-button, .secondary-button, .danger-button, .upload-button, .decommission-button, .summary-actions button, .objects-bottom-bar > button, .inspection-edit-actions .primary-button, .inspection-edit-actions .secondary-button { font-size: var(--type-label); line-height: 1.4; font-weight: 600; }
+.contractor-start-button { font-size: 13px; line-height: 1.4; }
+.bottom-navigation button { font-size: 11px; line-height: 1.4; font-weight: 500; }
+.inspection-field > span:first-child, .field > label, .object-edit-grid label { font-size: var(--type-label); line-height: 1.5; font-weight: 500; color: #55555f; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea,
+.inspection-field input:not([type="checkbox"]):not([type="radio"]), .inspection-field select, .inspection-field textarea { font-size: var(--type-body); line-height: 1.5; font-weight: 400; }
+.form-section-heading h3 { font-size: var(--type-body); line-height: 1.4; font-weight: 600; }
+.form-section-heading > span { font-size: var(--type-caption); line-height: 1.4; font-weight: 500; }
+.helper, .subtitle, .role-text { font-size: var(--type-label); line-height: 1.6; font-weight: 400; color: var(--type-muted); }
+.action-explanation, .inspection-hint, .photo-upload-hint { font-size: var(--type-caption); line-height: 1.6; font-weight: 400; color: var(--type-muted); }
+.empty-state h3, .account-section .empty-state h3 { font-size: var(--type-body); line-height: 1.4; font-weight: 600; }
+.empty-state p, .account-section .empty-state p { font-size: var(--type-label); line-height: 1.6; font-weight: 400; color: var(--type-muted); }
+.help-dialog h2, .modal-card h2 { font-size: var(--type-title); line-height: 1.35; font-weight: 600; }
+.help-dialog p, .modal-card p { font-size: var(--type-body); line-height: 1.6; font-weight: 400; color: #55555f; }
+.extinguisher-history-item > strong { font-size: var(--type-body); line-height: 1.4; font-weight: 600; }
+.extinguisher-history-item p, .extinguisher-history-item small, .extinguisher-history-item em, .history-date { font-size: var(--type-label); line-height: 1.6; font-weight: 400; }
+@media (max-width: 360px) {
+  .structure-stats { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 16px; }
+  .summary-actions button { font-size: 13px; }
+}
