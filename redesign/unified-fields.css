@@ -8,11 +8,12 @@
  */
 @layer i01-fields {
   :where(body.inspektor-theme,#app) {
-    --i01-field-bg:#f5f5f5;
-    --i01-field-border:#898989;
+    /* A translucent neutral tracks the surrounding surface: paper or white card. */
+    --i01-field-bg:rgba(18,18,18,.055);
+    --i01-field-border:rgba(18,18,18,.12);
     --i01-field-ink:#202020;
     --i01-field-muted:#616161;
-    --i01-field-focus:#202020;
+    --i01-field-focus:var(--d-red,#de381b);
     --i01-field-radius:12px;
     --i01-field-size:1rem;
     --i01-field-height:50px;
@@ -82,11 +83,17 @@
     --i01-min-height:52px;
   }
 
-  /* Show errors only after the existing validation handlers run. */
+  /* Match the keyboard ring on legacy controls, including the calendar trigger. */
+  :where(body.inspektor-theme,#app) :is(button,a,summary,.field-help-content,input[type=checkbox],input[type=radio]):focus-visible,
+  :where(body.inspektor-theme,#app) :is(.role-card,.ac-picker):has(input:focus-visible),
+  :where(body.inspektor-theme,#app) .i01-file-control:focus-within {
+    outline-color:var(--i01-field-focus)!important;
+  }
   :where(body.inspektor-theme,#app) :is(input,textarea,select):focus {
     --i01-line:var(--i01-field-focus);
     --i01-ring:2px solid var(--i01-field-focus);
   }
+  /* Show errors only after the existing validation handlers run. */
   :where(body.inspektor-theme,#app) :is(input,textarea,select):is([aria-invalid=true],.field-is-invalid),
   :where(body.inspektor-theme,#app) .was-validated :is(input,textarea,select):invalid,
   :where(body.inspektor-theme,#app) .code-grid.has-error .code-input {
@@ -96,11 +103,21 @@
   }
   :where(body.inspektor-theme,#app) :is(input,textarea,select):disabled {
     --i01-bg:#eaeaea;
-    --i01-line:#bcbcbc;
+    --i01-line:#d4d4d4;
     --i01-text:#606060;
     --i01-field-muted:#646464;
   }
 
+  @media (prefers-contrast:more) {
+    :where(body.inspektor-theme,#app) {--i01-field-border:#777}
+  }
+  @media (forced-colors:active) {
+    :where(body.inspektor-theme,#app) {
+      --i01-field-bg:Field;
+      --i01-field-border:FieldText;
+      --i01-field-focus:Highlight;
+    }
+  }
   @media (max-width:309px) {
     :where(body.inspektor-theme,#app) {
       --i01-field-picker-end:28px;

@@ -104,7 +104,7 @@
 }
 #app .phone-frame #contractorInspectionScreen .inspection-card .extinguisher-form .inspection-field :is(input,textarea)::placeholder {color:#626262}
 #app .phone-frame :is(#contractorInspectionScreen,#contractorEmployeeSelectScreen).is-active .inspection-field :is(input,select,textarea):focus-visible {
-  outline:2px solid #222; outline-offset:2px;
+  outline:2px solid var(--i01-field-focus); outline-offset:2px;
 }
 #app .phone-frame :is(#contractorInspectionScreen,#contractorEmployeeSelectScreen).is-active .inspection-field select:not([hidden]) {
   appearance:none; -webkit-appearance:none; padding-inline-end:34px;
@@ -115,12 +115,8 @@
   --form-photo-gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:0;
 }
 #app .phone-frame #contractorInspectionScreen .inspection-card .photo-upload :is(.upload-button,.photo-upload-actions > button) {
-  background:#f1f1f1; border-color:#aaa; color:#202020; font-size:.9rem; font-weight:615; line-height:1.28; min-height:50px;
+  font-size:.9rem; font-weight:615; line-height:1.28; min-height:50px;
 }
-#app .phone-frame #contractorInspectionScreen .inspection-card .photo-upload :is(.upload-button:first-of-type,.photo-upload-actions > button:first-of-type) {
-  background:#262626; border-color:#262626; color:white;
-}
-#app .phone-frame #contractorInspectionScreen .inspection-card .photo-upload .upload-hint {color:#595959}
 #app .phone-frame #contractorInspectionScreen .inspection-card .inspection-card-toggle [data-inspection-card-title] {
   display:block; width:100%; font-size:1rem; line-height:1.34; font-weight:640; white-space:normal;
 }

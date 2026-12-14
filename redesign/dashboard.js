@@ -316,6 +316,30 @@
     new MutationObserver(filter).observe(host,{childList:true});
     filter();
   }
+  function wireObjectDock(frame,view,actions) {
+    if(!actions) return;
+    // Keep the original controls under their permission/visibility parent.
+    // Exports and the remediation portal stay in the document flow.
+    const buttons=all(actions,':scope > :is(#addExtinguisherButton,#addIssueButton)');
+    if(!buttons.length) return;
+    const dock=el('div','i-object-dock');
+    dock.setAttribute('role','group');
+    dock.setAttribute('aria-label','Действия с объектом');
+    dock.append(...buttons);
+    actions.prepend(dock);
+
+    // Menu labels and actions can wrap at large system text sizes.
+    const nav=qs(frame,'.bottom-navigation');
+    if(!window.ResizeObserver) return;
+    const observer=new ResizeObserver(entries=>{
+      for (const {target} of entries) {
+        const key=target===dock?'--obj-dock-h':'--obj-nav-h';
+        view.style.setProperty(key,target.offsetHeight+'px');
+      }
+    });
+    observer.observe(dock);
+    if(nav) observer.observe(nav);
+  }
   function wireObjectTabs(frame) {
     const rail=qs(frame,'#objectSummaryScreen .summary-tabs');
     if(!rail) return;
@@ -428,6 +452,7 @@
     const objectView=qs(frame,'#objectSummaryScreen');
     const objectPanels=qs(objectView,'[data-summary-panel]');
     const objectActions=qs(objectView,'.summary-actions');
+    wireObjectDock(frame,objectView,objectActions);
     // Keep the controller's actual buttons, disabled state and permission checks.
     // Once the contractor is known, put the two utilities after the main actions
     // in the keyboard order as well as visually.

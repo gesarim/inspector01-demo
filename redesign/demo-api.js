@@ -95,7 +95,7 @@
       ['У ворот','Зона приёмки','Ряд 3','Зона отгрузки','Ряд 5','У стеллажа 7','Зона упаковки','Рядом с рампой']
     ];
     for(let i=0;i<total;i++) {
-      const x=addEquipment(o,o.rooms[Math.floor(i/(total/3))],{factoryNumber:'Т-'+id+String(500+i),typeMark:i%3===2?'ОУ-3':'ОП-4',name:i%3===2?'ОУ-3':'ОП-4',manufactureDate:today(-448),placementDate:today(-336),nextRechargeDate:today(77+i),responsiblePerson:'Алексей Новиков',serviceLife:10});
+      const x=addEquipment(o,o.rooms[Math.floor(i/(total/3))],{factoryNumber:'Т-'+id+String(500+i),typeMark:i%3===2?'ОУ-3':'ОП-4',name:i%3===2?'ОУ-3':'ОП-4',manufactureDate:today(-448),placementDate:today(-336),nextRechargeDate:today(77+i),responsiblePerson:'Алексей Новиков',serviceLife:'10 лет'});
       x.exact_place=points[Math.floor(i/(total/3))][i%(total/3)];
       if(id===2&&i===0) addIssue(o,x,{title:'Нужна повторная проверка',comment:'Сверить маркировку с учётной карточкой.'});
     }
@@ -126,6 +126,7 @@
     return d.toISOString().slice(0,10);
   };
   inspection(rows[0],'Ежегодная','scheduled',monthDate(1)+' 10:00:00');
+  inspection(rows[0],'Пятилетняя','scheduled',monthDate(1)+' 10:00:00');
   Object.assign(rows[0].extinguishers[0],{next_recharge_date:monthDate(1)});
   Object.assign(rows[0].extinguishers[1],{next_recharge_date:monthDate(0)});
   Object.assign(rows[0].extinguishers[2],{manufacture_date:monthDate(-118),service_life:'10 лет'});
